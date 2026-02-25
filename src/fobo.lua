@@ -8,59 +8,41 @@ M.actuators = {
     {
         name = "washer",
         action = function(cup)
-            return {
-                number = cup.number,
-                actuators = cup.actuators + 1,
-                content = {},
-            }
+            cup.actuators = cup.actuators + 1
+            cup.content = {}
+            return cup
         end
     },
     {
         name = "broth",
         action = function(cup)
-            local content = table.copy(cup.content)
-            table.insert(content, "бульон")
-            return {
-                number = cup.number,
-                actuators = cup.actuators + 1,
-                content = content,
-            }
+            table.insert(cup.content, "бульон")
+            cup.actuators = cup.actuators + 1
+            return cup
         end        
     },
     {
         name = "beef",
         action = function(cup)
-            local content = table.copy(cup.content)
-            table.insert(content, "говядина")
-            return {
-                number = cup.number,
-                actuators = cup.actuators + 1,
-                content = content,
-            }
+            table.insert(cup.content, "говядина")
+            cup.actuators = cup.actuators + 1
+            return cup
         end        
     },
     {
         name = "grass",
         action = function(cup)
-            local content = table.copy(cup.content)
-            table.insert(content, "трава")
-            return {
-                number = cup.number,
-                actuators = cup.actuators + 1,
-                content = content,
-            }
+            table.insert(cup.content, "трава")
+            cup.actuators = cup.actuators + 1
+            return cup
         end
     },
     {
         name = "spices",
         action = function(cup)
-            local content = table.copy(cup.content)
-            table.insert(content, "специи")
-            return {
-                number = cup.number,
-                actuators = cup.actuators + 1,
-                content = content,
-            }
+            table.insert(cup.content, "специи")
+            cup.actuators = cup.actuators + 1
+            return cup
         end        
     },
 }
